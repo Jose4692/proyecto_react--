@@ -1,256 +1,133 @@
-import { useState } from 'react';
-
 function Footer() {
-  const [formulario, setFormulario] = useState({
-    nombre: '',
-    correo: '',
-    asunto: '',
-    mensaje: ''
-  });
-
-  const [estado, setEstado] = useState('');
-
-  const manejarCambio = (e) => {
-    const { name, value } = e.target;
-
-    setFormulario({
-      ...formulario,
-      [name]: value
-    });
-
-    setEstado('');
-  };
-
-  const limpiarFormulario = () => {
-    setFormulario({
-      nombre: '',
-      correo: '',
-      asunto: '',
-      mensaje: ''
-    });
-
-    setEstado('');
-  };
-
-  const enviarMensaje = (e) => {
-    e.preventDefault();
-
-    const asunto = encodeURIComponent(formulario.asunto);
-
-    const contenido = encodeURIComponent(
-      `Nombre: ${formulario.nombre}\n` +
-      `Correo: ${formulario.correo}\n\n` +
-      `Mensaje:\n${formulario.mensaje}`
-    );
-
-    const enlace = `mailto:josechinchilla1720@gmail.com?subject=${asunto}&body=${contenido}`;
-
-    window.location.href = enlace;
-
-    setEstado('Se ha preparado tu mensaje. Completa el envío desde tu aplicación de correo.');
-  };
-
   return (
-    <section id="contacto" className="contacto seccion">
+    <footer className="footer-principal">
+
       <div className="container">
 
-        <div className="titulo-seccion" data-aos="fade-up">
-          <span>Hablemos</span>
-          <h2>Contacto</h2>
-          <p>
-            ¿Tienes alguna pregunta, propuesta o proyecto?
-            Me gustaría conocerlo. ¡Escríbeme!
-          </p>
-        </div>
+        <div className="row gy-4 footer-contenido">
 
-        <div className="row g-4">
+          {/* COLUMNA 1: PRESENTACIÓN */}
+          <div className="col-lg-4 col-md-6">
+            <h3 className="footer-logo">
+              José <span>Chinchilla.</span>
+            </h3>
 
-          {/* INFORMACIÓN PERSONAL */}
-          <div className="col-lg-5" data-aos="fade-right">
-            <div className="informacion-contacto">
-              <h3>Conectemos</h3>
+            <p className="footer-descripcion">
+              Estudiante de Ingeniería de Sistemas, apasionado por
+              la programación, el desarrollo web y las nuevas
+              tecnologías. Siempre dispuesto a aprender y crear
+              nuevas soluciones.
+            </p>
 
-              <p className="texto-contacto">
-                Estoy abierto a conocer nuevas oportunidades,
-                aprender y participar en proyectos interesantes.
-              </p>
+            <a href="#contacto" className="footer-boton">
+              Hablemos de un proyecto
+              <i className="bi bi-arrow-up-right"></i>
+            </a>
+          </div>
 
-              <div className="dato-contacto">
-                <i className="bi bi-envelope-fill"></i>
-                <div>
-                  <h4>Correo electrónico</h4>
-                  <a href="mailto:josechinchilla1720@gmail.com">
-                    josechinchilla1720@gmail.com
-                  </a>
-                </div>
-              </div>
+          {/* COLUMNA 2: NAVEGACIÓN */}
+          <div className="col-lg-2 col-md-6">
+            <h4>Explorar</h4>
 
-              <div className="dato-contacto">
-                <i className="bi bi-telephone-fill"></i>
-                <div>
-                  <h4>Teléfono</h4>
-                  <a href="tel:3248426828">3248426828</a>
-                </div>
-              </div>
+            <ul className="footer-enlaces">
+              <li><a href="#inicio">Inicio</a></li>
+              <li><a href="#sobre-mi">Sobre mí</a></li>
+              <li><a href="#formacion">Formación</a></li>
+              <li><a href="#habilidades">Habilidades</a></li>
+              <li><a href="#proyectos">Proyectos</a></li>
+              <li><a href="#experiencia">Experiencia</a></li>
+              <li><a href="#galeria">Galería</a></li>
+            </ul>
+          </div>
 
-              <div className="dato-contacto">
-                <i className="bi bi-geo-alt-fill"></i>
-                <div>
-                  <h4>Ubicación</h4>
-                  <p>Ocaña, Norte de Santander, Colombia</p>
-                </div>
-              </div>
+          {/* COLUMNA 3: PROYECTOS */}
+          <div className="col-lg-3 col-md-6">
+            <h4>Mis proyectos</h4>
 
-              <h4 className="titulo-redes">Mis redes sociales</h4>
-
-              <div className="redes-contacto">
-                <a href="https://github.com/Jose4692"
-                  target="_blank" rel="noreferrer" aria-label="GitHub">
-                  <i className="bi bi-github"></i>
+            <ul className="footer-enlaces">
+              <li>
+                <a href="#proyectos">
+                  <i className="bi bi-code-slash"></i> Nutrividas
                 </a>
-
-                <a href="https://www.instagram.com/chinchillajosee"
-                  target="_blank" rel="noreferrer" aria-label="Instagram">
-                  <i className="bi bi-instagram"></i>
+              </li>
+              <li>
+                <a href="#proyectos">
+                  <i className="bi bi-laptop"></i> Desarrollo web
                 </a>
-
-                <a href="https://www.facebook.com/chinchillajosee"
-                  target="_blank" rel="noreferrer" aria-label="Facebook">
-                  <i className="bi bi-facebook"></i>
+              </li>
+              <li>
+                <a href="#proyectos">
+                  <i className="bi bi-lightbulb"></i> Nuevas ideas
                 </a>
+              </li>
+            </ul>
+          </div>
 
-                <a href="https://wa.me/qr/4TKQO5VV5GWDC1"
-                  target="_blank" rel="noreferrer" aria-label="WhatsApp">
-                  <i className="bi bi-whatsapp"></i>
+          {/* COLUMNA 4: CONTACTO */}
+          <div className="col-lg-3 col-md-6">
+            <h4>Contáctame</h4>
+
+            <ul className="footer-enlaces footer-contacto">
+              <li>
+                <i className="bi bi-envelope"></i>
+                <a href="mailto:josechinchilla1720@gmail.com">
+                  josechinchilla1720@gmail.com
                 </a>
-              </div>
+              </li>
 
-              <a
-                href="https://wa.me/qr/4TKQO5VV5GWDC1"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-whatsapp mt-4"
-              >
-                <i className="bi bi-whatsapp"></i> Contactarme por WhatsApp
+              <li>
+                <i className="bi bi-telephone"></i>
+                <a href="tel:3248426828">3248426828</a>
+              </li>
+
+              <li>
+                <i className="bi bi-geo-alt"></i>
+                <span>Ocaña, Colombia</span>
+              </li>
+            </ul>
+
+            <h5 className="footer-siguenos">Sígueme en:</h5>
+
+            <div className="footer-redes">
+
+              <a href="https://github.com/Jose4692" target="_blank" rel="noreferrer" aria-label="GitHub">
+                <i className="bi bi-github"></i>
               </a>
-            </div>
-          </div>
 
-          {/* FORMULARIO */}
-          <div className="col-lg-7" data-aos="fade-left">
-            <div className="formulario-contacto">
+              <a href="https://www.instagram.com/chinchillajosee" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <i className="bi bi-instagram"></i>
+              </a>
 
-              <h3>Envíame un mensaje</h3>
+              <a href="https://www.facebook.com/chinchillajosee" target="_blank" rel="noreferrer" aria-label="Facebook">
+                <i className="bi bi-facebook"></i>
+              </a>
 
-              <p className="texto-contacto">
-                Completa los siguientes campos para ponerte en contacto conmigo.
-              </p>
+              <a href="https://wa.me/qr/4TKQO5VV5GWDC1" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                <i className="bi bi-whatsapp"></i>
+              </a>
 
-              <form onSubmit={enviarMensaje}>
-
-                <div className="mb-3">
-                  <label htmlFor="nombre" className="form-label">
-                    Nombre completo
-                  </label>
-
-                  <input
-                    type="text"
-                    id="nombre"
-                    name="nombre"
-                    className="form-control"
-                    placeholder="Escribe tu nombre"
-                    value={formulario.nombre}
-                    onChange={manejarCambio}
-                    minLength="3"
-                    required
-                  />
-                </div>
-
-                <div className="mb-3">
-                  <label htmlFor="correo" className="form-label">
-                    Correo electrónico
-                  </label>
-
-                  <input
-                    type="email"
-                    id="correo"
-                    name="correo"
-                    className="form-control"
-                    placeholder="ejemplo@correo.com"
-                    value={formulario.correo}
-                    onChange={manejarCambio}
-                    required
-                  />
-                </div>
-
-                <div className="mb-3">
-                  <label htmlFor="asunto" className="form-label">
-                    Asunto
-                  </label>
-
-                  <input
-                    type="text"
-                    id="asunto"
-                    name="asunto"
-                    className="form-control"
-                    placeholder="Motivo del mensaje"
-                    value={formulario.asunto}
-                    onChange={manejarCambio}
-                    required
-                  />
-                </div>
-
-                <div className="mb-3">
-                  <label htmlFor="mensaje" className="form-label">
-                    Mensaje
-                  </label>
-
-                  <textarea
-                    id="mensaje"
-                    name="mensaje"
-                    className="form-control"
-                    rows="5"
-                    maxLength="1000"
-                    placeholder="Escribe tu mensaje..."
-                    value={formulario.mensaje}
-                    onChange={manejarCambio}
-                    required
-                  ></textarea>
-
-                  <div className="contador-mensaje">
-                    {formulario.mensaje.length}/1000 caracteres
-                  </div>
-                </div>
-
-                {estado && (
-                  <div className="alert alert-success" role="status">
-                    <i className="bi bi-check-circle-fill"></i> {estado}
-                  </div>
-                )}
-
-                <div className="botones-formulario">
-
-                  <button type="submit" className="btn btn-contacto">
-                    <i className="bi bi-send-fill"></i> Preparar mensaje
-                  </button>
-
-                  <button
-                    type="button"
-                    className="btn btn-limpiar"
-                    onClick={limpiarFormulario}
-                  >
-                    <i className="bi bi-trash3"></i> Limpiar
-                  </button>
-
-                </div>
-
-              </form>
             </div>
           </div>
 
         </div>
+
+        {/* PARTE INFERIOR */}
+        <div className="footer-inferior">
+
+          <p>
+            © 2026 José Caleb Chinchilla Alvarado.
+            Todos los derechos reservados.
+          </p>
+
+          <a href="#inicio" className="footer-volver">
+            Volver arriba <i className="bi bi-arrow-up"></i>
+          </a>
+
+        </div>
+
       </div>
-    </section>
+
+    </footer>
   );
 }
 
